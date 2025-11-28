@@ -32,6 +32,20 @@
       <p class="app-title-small">Инженерные сервисы</p>
     </header>
 
+    <section class="search-bar">
+      <label class="search-label" for="searchInput">Поиск по сервисам</label>
+      <div class="search-input-wrapper">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="например, точка росы, CO₂, видео..."
+          autocomplete="off"
+        />
+        <span class="search-input-icon">🔍</span>
+      </div>
+    </section>
+
     <main>
       <section class="section section-heating is-collapsed">
         <button
@@ -355,6 +369,40 @@
           }
         });
       });
+
+      // Поиск по карточкам
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        const allCards = Array.from(document.querySelectorAll(".cards-grid .card"));
+
+        searchInput.addEventListener("input", () => {
+          const query = searchInput.value.trim().toLowerCase();
+
+          if (!query) {
+            // Пустой запрос — показываем все карточки
+            allCards.forEach((card) => {
+              card.style.display = "";
+            });
+            return;
+          }
+
+          // При поиске раскрываем все разделы, чтобы результаты были видны
+          document.querySelectorAll(".section").forEach((section) => {
+            section.classList.remove("is-collapsed");
+            const toggle = section.querySelector(".section-toggle");
+            if (toggle) toggle.setAttribute("aria-expanded", "true");
+          });
+
+          allCards.forEach((card) => {
+            const text = card.innerText.toLowerCase();
+            if (text.includes(query)) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      }
     })();
   </script>
 </body>
