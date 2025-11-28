@@ -387,6 +387,12 @@ body {
   .card {
     padding: 18px 16px 16px;
   }
+
+  /* На мобильных делаем карточки отопления в один столбец,
+     как и в остальных разделах */
+  .section-heating .cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 
