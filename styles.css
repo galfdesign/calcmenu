@@ -234,6 +234,16 @@ body {
   transform: translateY(-1px);
 }
 
+/* Спойлер для раздела «Избранное» — светло-жёлтый */
+.section-favorites .section-toggle {
+  background: rgba(254, 249, 195, 0.7);
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+}
+
+.section-favorites .section-toggle:hover {
+  background: rgba(253, 230, 138, 0.9);
+}
+
 .section.is-collapsed .cards-grid {
   display: none;
 }

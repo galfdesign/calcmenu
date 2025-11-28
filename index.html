@@ -47,6 +47,19 @@
     </section>
 
     <main>
+      <section class="section section-favorites is-collapsed">
+        <button
+          class="section-toggle"
+          type="button"
+          aria-label="Свернуть раздел «Избранное»"
+          aria-expanded="false"
+        >
+          <span class="section-title">Избранное</span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="cards-grid"></div>
+      </section>
+
       <section class="section section-heating is-collapsed">
         <button
           class="section-toggle"
@@ -258,6 +271,10 @@
       let favorites = Array.from(new Set(loadFavorites()));
 
       const sections = document.querySelectorAll(".section");
+      const favoritesSection = document.querySelector(".section-favorites");
+      const favoritesGrid = favoritesSection
+        ? favoritesSection.querySelector(".cards-grid")
+        : null;
 
       sections.forEach((section) => {
         const grid = section.querySelector(".cards-grid");
@@ -271,8 +288,31 @@
         });
       });
 
+      function attachFavHandler(btn) {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".card");
+          if (!card) return;
+          const id = card.dataset.cardId;
+          if (!id) return;
+
+          const index = favorites.indexOf(id);
+          if (index === -1) {
+            favorites.unshift(id);
+          } else {
+            favorites.splice(index, 1);
+          }
+
+          favorites = Array.from(new Set(favorites));
+          saveFavorites(favorites);
+          applyFavorites();
+        });
+      }
+
       function applyFavorites() {
+        // Сначала сортируем и отмечаем избранное в обычных разделах
         sections.forEach((section) => {
+          if (section.classList.contains("section-favorites")) return;
+
           const grid = section.querySelector(".cards-grid");
           if (!grid) return;
 
@@ -307,27 +347,39 @@
             }
           });
         });
+
+        // Затем наполняем раздел «Избранное»
+        if (favoritesGrid) {
+          favoritesGrid.innerHTML = "";
+
+          const sourceCards = Array.from(
+            document.querySelectorAll(
+              ".section:not(.section-favorites) .cards-grid .card"
+            )
+          );
+
+          favorites.forEach((id) => {
+            const original = sourceCards.find((card) => card.dataset.cardId === id);
+            if (!original) return;
+
+            const clone = original.cloneNode(true);
+            const btn = clone.querySelector(".fav-toggle");
+            if (btn) {
+              btn.classList.add("is-active");
+              attachFavHandler(btn);
+            }
+            favoritesGrid.appendChild(clone);
+          });
+
+          if (favorites.length === 0) {
+            favoritesSection.classList.add("is-collapsed");
+            const toggle = favoritesSection.querySelector(".section-toggle");
+            if (toggle) toggle.setAttribute("aria-expanded", "false");
+          }
+        }
       }
 
-      document.querySelectorAll(".fav-toggle").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const card = btn.closest(".card");
-          if (!card) return;
-          const id = card.dataset.cardId;
-          if (!id) return;
-
-          const index = favorites.indexOf(id);
-          if (index === -1) {
-            favorites.unshift(id);
-          } else {
-            favorites.splice(index, 1);
-          }
-
-          favorites = Array.from(new Set(favorites));
-          saveFavorites(favorites);
-          applyFavorites();
-        });
-      });
+      document.querySelectorAll(".fav-toggle").forEach(attachFavHandler);
 
       applyFavorites();
 
@@ -342,8 +394,7 @@
         });
       });
 
-      // Переход по клику на весь блок карточки
-      document.querySelectorAll(".card").forEach((card) => {
+      function attachCardClick(card) {
         const link = card.dataset.link;
         if (!link) return;
 
@@ -368,12 +419,19 @@
             window.location.href = link;
           }
         });
-      });
+      }
+
+      // Переход по клику на весь блок карточки
+      document.querySelectorAll(".card").forEach(attachCardClick);
 
       // Поиск по карточкам
       const searchInput = document.getElementById("searchInput");
       if (searchInput) {
-        const allCards = Array.from(document.querySelectorAll(".cards-grid .card"));
+        const allCards = Array.from(
+          document.querySelectorAll(
+            ".section:not(.section-favorites) .cards-grid .card"
+          )
+        );
 
         searchInput.addEventListener("input", () => {
           const query = searchInput.value.trim().toLowerCase();
