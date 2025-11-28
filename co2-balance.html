@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Баланс CO₂ — Вентиляционные калькуляторы</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .calc-layout {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .calc-card {
+      margin-top: 24px;
+      padding: 22px 20px 20px;
+      transform: none;
+      transition: none;
+    }
+
+    .calc-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-soft);
+      border-color: var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .back-link::before {
+      content: "←";
+      font-size: 0.9rem;
+    }
+
+    .calc-title {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .calc-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .block {
+      padding: 12px 12px 10px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .block-title {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .block-caption {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fields-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .field-label {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .field-help {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-input input {
+      flex: 1;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+
+    .field-input input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .field-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .calc-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .secondary-button {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 140ms ease-out, border-color 140ms ease-out;
+    }
+
+    .secondary-button:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 10px 12px 10px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.9rem;
+      background: #f9fafb;
+      border-radius: 12px;
+    }
+
+    .result-main {
+      font-weight: 500;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .result-secondary {
+      margin-bottom: 4px;
+    }
+
+    .result-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-list {
+      margin: 4px 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .result-list li {
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .calc-layout {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app calc-layout">
+    <header class="app-header">
+      <a href="index.html" class="back-link">К калькуляторам</a>
+      <div>
+        <h1 class="app-title">Баланс CO₂</h1>
+        <p class="app-subtitle">
+          Расчёт требуемого расхода приточного воздуха для поддержания заданной концентрации CO₂.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="card calc-card">
+        <div>
+          <h2 class="calc-title">Входные данные</h2>
+          <p class="calc-subtitle">
+            Укажите количество людей, фон CO₂ снаружи и допустимую концентрацию в помещении.
+          </p>
+        </div>
+
+        <section class="blocks-grid">
+          <div class="block">
+            <h3 class="block-title">Нагрузка людей</h3>
+            <p class="block-caption">Обычно для жилья и офисов принимают лёгкую деятельность.</p>
+
+            <div class="fields-grid">
+              <label class="field">
+                <span class="field-label">Количество людей</span>
+                <span class="field-help">Постоянно находящиеся в помещении.</span>
+                <div class="field-input">
+                  <input id="people" type="number" inputmode="decimal" value="3" />
+                  <span class="field-unit">чел.</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Выделение CO₂ одним человеком</span>
+                <span class="field-help">Типично 15–25 л/ч при лёгкой активности. По умолчанию 18 л/ч.</span>
+                <div class="field-input">
+                  <input id="co2PerPerson" type="number" inputmode="decimal" value="18" />
+                  <span class="field-unit">л/ч</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">Качество воздуха</h3>
+            <p class="block-caption">Типичный фон снаружи 420–450 ppm. Комфорт — до 800–1000 ppm внутри.</p>
+
+            <div class="fields-grid">
+              <label class="field">
+                <span class="field-label">Концентрация CO₂ наружного воздуха</span>
+                <span class="field-help">Фоновое значение на улице.</span>
+                <div class="field-input">
+                  <input id="co2Outdoor" type="number" inputmode="decimal" value="420" />
+                  <span class="field-unit">ppm</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Допустимая концентрация CO₂ в помещении</span>
+                <span class="field-help">Например 800 ppm для спальни или офиса.</span>
+                <div class="field-input">
+                  <input id="co2Indoor" type="number" inputmode="decimal" value="800" />
+                  <span class="field-unit">ppm</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Объём помещения (необязателен)</span>
+                <span class="field-help">Используется для оценки кратности воздухообмена.</span>
+                <div class="field-input">
+                  <input id="roomVolume" type="number" inputmode="decimal" value="36" />
+                  <span class="field-unit">м³</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="calc-actions">
+          <button id="calcBtn" class="card-button" type="button">Рассчитать расход воздуха</button>
+          <button id="resetBtn" class="secondary-button" type="button">Сбросить</button>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="result" class="result" style="display: none;">
+          <div class="result-main" id="resultMain"></div>
+          <div class="result-secondary" id="resultSecondary"></div>
+          <div class="result-note" id="resultNote"></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const peopleInput = document.getElementById("people");
+    const co2PerPersonInput = document.getElementById("co2PerPerson");
+    const co2OutdoorInput = document.getElementById("co2Outdoor");
+    const co2IndoorInput = document.getElementById("co2Indoor");
+    const roomVolumeInput = document.getElementById("roomVolume");
+
+    const calcBtn = document.getElementById("calcBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const errorEl = document.getElementById("error");
+    const resultEl = document.getElementById("result");
+    const resultMainEl = document.getElementById("resultMain");
+    const resultSecondaryEl = document.getElementById("resultSecondary");
+    const resultNoteEl = document.getElementById("resultNote");
+
+    function parseNumber(input) {
+      return Number(String(input.value).replace(",", "."));
+    }
+
+    function formatNumber(value, digits = 1) {
+      return Number(value.toFixed(digits)).toString().replace(".", ",");
+    }
+
+    function handleCalculate() {
+      const people = parseNumber(peopleInput);
+      const co2PerPersonLph = parseNumber(co2PerPersonInput);
+      const cOut = parseNumber(co2OutdoorInput);
+      const cIn = parseNumber(co2IndoorInput);
+      const roomVolume = parseNumber(roomVolumeInput);
+
+      if (![people, co2PerPersonLph, cOut, cIn].every((v) => isFinite(v))) {
+        errorEl.textContent = "Проверьте, что все поля заполнены числовыми значениями.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (people <= 0) {
+        errorEl.textContent = "Количество людей должно быть больше нуля.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (co2PerPersonLph <= 0) {
+        errorEl.textContent = "Выделение CO₂ на человека должно быть больше нуля.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (cIn <= cOut) {
+        errorEl.textContent =
+          "Допустимая концентрация в помещении должна быть выше фоновой концентрации наружного воздуха.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      // Генерация CO₂ всеми людьми, л/ч → м³/ч
+      const G_lph = people * co2PerPersonLph;
+      const G_m3ph = G_lph / 1000;
+
+      const deltaC = (cIn - cOut) * 1e-6; // доля по объёму
+
+      // Уравнение баланса: G = Q * (C_in - C_out) → Q
+      const Q = G_m3ph / deltaC; // м³/ч приточного воздуха
+      const QPerPerson = Q / people;
+
+      let achText = "";
+      if (isFinite(roomVolume) && roomVolume > 0) {
+        const ach = Q / roomVolume; // крат/ч
+        achText = ` (это соответствует примерно ${formatNumber(ach, 2)} крат/ч для объёма ${formatNumber(
+          roomVolume,
+          0
+        )} м³)`;
+      }
+
+      resultMainEl.innerHTML =
+        `<strong>Требуемый расход приточного воздуха</strong>: примерно ${formatNumber(
+          Q,
+          0
+        )} м³/ч всего, или около ${formatNumber(QPerPerson, 0)} м³/ч на человека${achText}.`;
+
+      const lines = [];
+      lines.push(
+        `Принято выделение CO₂ ${formatNumber(
+          co2PerPersonLph,
+          0
+        )} л/ч на человека при количестве людей: ${formatNumber(people, 0)} чел.`
+      );
+      lines.push(
+        `Фоновая концентрация CO₂ снаружи: ${formatNumber(
+          cOut,
+          0
+        )} ppm, допустимая в помещении: ${formatNumber(cIn, 0)} ppm.`
+      );
+
+      resultSecondaryEl.innerHTML =
+        '<ul class="result-list">' + lines.map((l) => `<li>${l}</li>`).join("") + "</ul>";
+
+      let note = "";
+      if (cIn <= 800) {
+        note =
+          "Такой уровень CO₂ соответствует высокому качеству воздуха (зона до ~800 ppm считается комфортной).";
+      } else if (cIn <= 1000) {
+        note =
+          "Уровень до ~1000 ppm обычно считается приемлемым для жилья и офисов, но чувствительные люди могут ощущать лёгкую духоту.";
+      } else {
+        note =
+          "При выбранном пределе CO₂ выше 1000 ppm возможны жалобы на духоту и снижение работоспособности, стоит рассмотреть более строгий показатель.";
+      }
+
+      resultNoteEl.textContent = note;
+      resultEl.style.display = "block";
+    }
+
+    function handleReset() {
+      peopleInput.value = 3;
+      co2PerPersonInput.value = 18;
+      co2OutdoorInput.value = 420;
+      co2IndoorInput.value = 800;
+      roomVolumeInput.value = 36;
+      errorEl.style.display = "none";
+      resultEl.style.display = "none";
+    }
+
+    calcBtn.addEventListener("click", handleCalculate);
+    resetBtn.addEventListener("click", handleReset);
+
+    peopleInput.addEventListener("change", handleCalculate);
+    co2PerPersonInput.addEventListener("change", handleCalculate);
+    co2OutdoorInput.addEventListener("change", handleCalculate);
+    co2IndoorInput.addEventListener("change", handleCalculate);
+    roomVolumeInput.addEventListener("change", handleCalculate);
+
+    handleCalculate();
+  </script>
+</body>
+</html>
+
+

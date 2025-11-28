@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расчёт точки росы — Вентиляционные калькуляторы</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .calc-layout {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .calc-card {
+      margin-top: 24px;
+      padding: 22px 20px 20px;
+      /* Отключаем анимацию карточки на этой странице */
+      transform: none;
+      transition: none;
+    }
+
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .back-link::before {
+      content: "←";
+      font-size: 0.9rem;
+    }
+
+    .calc-title {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .calc-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .fields-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end; /* выравниваем поля по нижнему краю (по горизонту) */
+      margin-bottom: 16px;
+    }
+
+    .field {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .field-label {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .field-help {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-input input {
+      flex: 1;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+
+    .field-input input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .field-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .calc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .secondary-button {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 140ms ease-out, border-color 140ms ease-out;
+    }
+
+    .secondary-button:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .result {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .result-main {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .result-secondary {
+      margin-bottom: 4px;
+    }
+
+    .result-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .error {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #b91c1c;
+    }
+
+    /* Убираем hover-эффекты для блока калькулятора */
+    .calc-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-soft);
+      border-color: var(--border-subtle);
+    }
+
+    .chart-block {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #e5e7eb;
+    }
+
+    .chart-title {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chart-caption {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 260px;
+    }
+
+    .chart-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="app calc-layout">
+    <header class="app-header">
+      <a href="index.html" class="back-link">К калькуляторам</a>
+      <div>
+        <h1 class="app-title">Расчёт точки росы</h1>
+        <p class="app-subtitle">
+          Определение температуры, при которой в воздухе начинается конденсация влаги.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="card calc-card">
+        <div class="calc-header">
+          <div>
+            <h2 class="calc-title">Входные данные</h2>
+            <p class="calc-subtitle">
+              Укажите температуру воздуха в помещении и относительную влажность.
+            </p>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <label class="field">
+            <span class="field-label">Температура воздуха</span>
+            <span class="field-help">Воздух в помещении, обычно от 16 до 28 °C.</span>
+            <div class="field-input">
+              <input id="temp" type="number" inputmode="decimal" value="20" />
+              <span class="field-unit">°C</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Относительная влажность</span>
+            <span class="field-help">Доля насыщения влагой, значение от 0 до 100 %.</span>
+            <div class="field-input">
+              <input id="rh" type="number" inputmode="decimal" value="50" />
+              <span class="field-unit">%</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="calc-actions">
+          <button id="calcBtn" class="card-button" type="button">
+            Рассчитать точку росы
+          </button>
+          <button id="resetBtn" class="secondary-button" type="button">
+            Сбросить
+          </button>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div class="result" id="result" style="display: none;">
+          <div class="result-main" id="resultMain"></div>
+          <div class="result-secondary" id="resultHumidity"></div>
+          <div class="result-note" id="resultNote"></div>
+        </div>
+
+        <section class="chart-block">
+          <h3 class="chart-title">График точки росы</h3>
+          <p class="chart-caption">
+            Зависимость точки росы от относительной влажности для заданной температуры воздуха.
+            Текущие условия выделены точкой на графике.
+          </p>
+          <div class="chart-wrapper">
+            <canvas id="dewChart"></canvas>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const tempInput = document.getElementById("temp");
+    const rhInput = document.getElementById("rh");
+    const calcBtn = document.getElementById("calcBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const errorEl = document.getElementById("error");
+    const result = document.getElementById("result");
+    const resultMain = document.getElementById("resultMain");
+    const resultNote = document.getElementById("resultNote");
+    const resultHumidity = document.getElementById("resultHumidity");
+    const chartCanvas = document.getElementById("dewChart");
+    const chartCtx = chartCanvas.getContext("2d");
+
+    function formatNumber(value, digits = 1) {
+      return Number(value.toFixed(digits)).toString().replace(".", ",");
+    }
+
+    function calculateDewPoint(tempC, rh) {
+      // Формула Магнуса для диапазона обычных температур помещений
+      const a = 17.62;
+      const b = 243.12; // °C
+      const gamma = (a * tempC) / (b + tempC) + Math.log(rh / 100);
+      return (b * gamma) / (a - gamma);
+    }
+
+    function calculateAbsoluteHumidity(tempC, rh) {
+      // Оценка абсолютной влажности (г/м³) при нормальном давлении
+      const a = 17.62;
+      const b = 243.12; // °C
+      const es = 6.112 * Math.exp((a * tempC) / (b + tempC)); // насыщенное давление, гПа
+      const e = (rh / 100) * es; // парциальное давление водяного пара, гПа
+      const abs = (216.7 * e) / (tempC + 273.15); // г/м³
+      return abs;
+    }
+
+    function drawChart(tempC, currentRh) {
+      const ctx = chartCtx;
+      const canvas = chartCanvas;
+      const width = (canvas.width = canvas.clientWidth || 640);
+      const height = (canvas.height = canvas.clientHeight || 260);
+
+      ctx.clearRect(0, 0, width, height);
+
+      const paddingLeft = 50;
+      const paddingRight = 16;
+      const paddingTop = 16;
+      const paddingBottom = 32;
+
+      const plotWidth = width - paddingLeft - paddingRight;
+      const plotHeight = height - paddingTop - paddingBottom;
+
+      // Подготовка данных: кривая точки росы от 10 до 100 %
+      const points = [];
+      for (let rh = 10; rh <= 100; rh += 5) {
+        points.push({ rh, td: calculateDewPoint(tempC, rh) });
+      }
+
+      let minTd = Math.min(...points.map((p) => p.td));
+      let maxTd = Math.max(...points.map((p) => p.td));
+
+      // Небольшие отступы по вертикали
+      const margin = 1.5;
+      minTd = Math.floor(minTd - margin);
+      maxTd = Math.ceil(maxTd + margin);
+
+      function xForRh(rh) {
+        return paddingLeft + (plotWidth * rh) / 100;
+      }
+
+      function yForTd(td) {
+        return (
+          paddingTop +
+          plotHeight -
+          ((td - minTd) / (maxTd - minTd || 1)) * plotHeight
+        );
+      }
+
+      ctx.font = "11px system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = "#6b7280";
+      ctx.strokeStyle = "#e5e7eb";
+      ctx.lineWidth = 1.1;
+
+      // Сетка и подписи по оси X (влажность)
+      for (let rh = 0; rh <= 100; rh += 20) {
+        const x = xForRh(rh);
+        ctx.beginPath();
+        ctx.moveTo(x, paddingTop);
+        ctx.lineTo(x, paddingTop + plotHeight);
+        ctx.stroke();
+
+        ctx.fillText(`${rh}`, x - 8, height - 12);
+      }
+
+      // Сетка и подписи по оси Y (точка росы)
+      const stepY = 5;
+      for (let td = Math.ceil(minTd / stepY) * stepY; td <= maxTd; td += stepY) {
+        const y = yForTd(td);
+        ctx.beginPath();
+        ctx.moveTo(paddingLeft, y);
+        ctx.lineTo(width - paddingRight, y);
+        ctx.stroke();
+
+        // Подписи значений точки росы немного сдвинуты вправо, чтобы не пересекаться с подписью оси
+        ctx.fillText(`${td}`, paddingLeft - 30, y + 3);
+      }
+
+      // Оси
+      ctx.strokeStyle = "#9ca3af";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(paddingLeft, paddingTop);
+      ctx.lineTo(paddingLeft, paddingTop + plotHeight);
+      ctx.lineTo(width - paddingRight, paddingTop + plotHeight);
+      ctx.stroke();
+
+      // Подписи осей
+      ctx.fillStyle = "#4b5563";
+      ctx.fillText("Относительная влажность, %", paddingLeft + 40, height - 2);
+      ctx.save();
+      // Подпись оси Y разместим левее, чтобы она не перекрывала значения делений
+      ctx.translate(14, paddingTop + plotHeight / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Точка росы, °C", 0, 0);
+      ctx.restore();
+
+      // Кривая
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      points.forEach((p, idx) => {
+        const x = xForRh(p.rh);
+        const y = yForTd(p.td);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Текущая точка
+      const currentTd = calculateDewPoint(tempC, currentRh);
+      const cx = xForRh(currentRh);
+      const cy = yForTd(currentTd);
+
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Подпись точки с легкой подложкой, чтобы текст не "терялся" на линиях
+      const label = `${formatNumber(currentTd, 1)} °C при ${formatNumber(
+        currentRh,
+        0
+      )} %`;
+      ctx.font = "11px system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      const textWidth = ctx.measureText(label).width;
+      const labelX = Math.min(cx + 10, width - textWidth - 8);
+      const labelY = cy - 10;
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.beginPath();
+      ctx.roundRect(labelX - 4, labelY - 10, textWidth + 8, 18, 4);
+      ctx.fill();
+
+      ctx.fillStyle = "#374151";
+      ctx.fillText(label, labelX, labelY + 2);
+    }
+
+    function handleCalculate() {
+      const t = Number(tempInput.value.replace(",", "."));
+      const rhVal = Number(rhInput.value.replace(",", "."));
+
+      if (!isFinite(t) || !isFinite(rhVal)) {
+        errorEl.textContent = "Проверьте, что введены числовые значения.";
+        errorEl.style.display = "block";
+        result.style.display = "none";
+        return;
+      }
+
+      if (rhVal <= 0 || rhVal > 100) {
+        errorEl.textContent = "Относительная влажность должна быть в диапазоне от 0 до 100 %.";
+        errorEl.style.display = "block";
+        result.style.display = "none";
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      const td = calculateDewPoint(t, rhVal);
+      resultMain.textContent = `Точка росы ≈ ${formatNumber(td, 1)} °C`;
+
+      const abs = calculateAbsoluteHumidity(t, rhVal);
+      resultHumidity.textContent = `Абсолютная влажность ≈ ${formatNumber(abs, 1)} г/м³`;
+
+      let comfortNote = "";
+      if (rhVal < 30) {
+        comfortNote = "Влажность ниже комфортного диапазона, воздух ощущается пересушенным.";
+      } else if (rhVal <= 60) {
+        comfortNote = "Влажность находится в комфортном диапазоне (примерно 40–60 %).";
+      } else {
+        comfortNote =
+          "Влажность выше комфортного диапазона — повышается риск конденсата и роста плесени.";
+      }
+
+      resultNote.textContent =
+        `При температуре воздуха ${formatNumber(t, 1)} °C и относительной влажности ${formatNumber(
+          rhVal,
+          0
+        )} % конденсация начнётся на поверхностях, охлаждённых до указанной температуры точки росы. ` +
+        comfortNote;
+
+      result.style.display = "block";
+
+      drawChart(t, rhVal);
+    }
+
+    function handleReset() {
+      tempInput.value = 20;
+      rhInput.value = 50;
+      errorEl.style.display = "none";
+      result.style.display = "none";
+    }
+
+    calcBtn.addEventListener("click", handleCalculate);
+    resetBtn.addEventListener("click", handleReset);
+
+    // Авторасчёт при изменении полей (лёгкий автопросчёт)
+    tempInput.addEventListener("change", handleCalculate);
+    rhInput.addEventListener("change", handleCalculate);
+
+    // Стартовый расчёт
+    handleCalculate();
+  </script>
+</body>
+</html>
+
+

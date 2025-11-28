@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вентиляционные калькуляторы</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="top-info-placeholder">
+      <div class="top-info-main">
+        <a href="https://galf.ru" class="top-info-logo-link">
+          <img src="logo.png" alt="Логотип GalfDesign" class="top-info-logo" />
+        </a>
+        <p class="top-info-tagline">проектирование инженерных систем</p>
+      </div>
+      <div class="top-info-content">
+        <a
+          href="https://t.me/galfdesign"
+          class="top-info-tg-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Перейти в Telegram-канал Galf Design"
+        >
+          <img src="Telegram.png" alt="Иконка Telegram" class="top-info-tg-icon" />
+        </a>
+      </div>
+    </section>
+
+    <header class="app-header">
+      <p class="app-title-small">Инженерные сервисы</p>
+    </header>
+
+    <main>
+      <section class="section section-heating is-collapsed">
+        <button
+          class="section-toggle"
+          type="button"
+          aria-label="Свернуть раздел «Отопление»"
+          aria-expanded="false"
+        >
+          <span class="section-title">Отопление</span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="cards-grid">
+          <article
+            class="card"
+            data-card-id="heating-floor"
+            data-link="https://galfdesign.github.io/simpol/"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Симулятор напольного отопления</h3>
+            <span class="card-badge card-badge--sim">Симуляция</span>
+            <p class="card-description">
+              Визуализация работы тёплого пола и оценка распределения температур по поверхности.
+            </p>
+            <p class="pc-only">
+              <span class="pc-only-icon">PC</span>
+              <span>Работает корректно на компьютере, не адаптировано для мобильных устройств.</span>
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="heating-flow"
+            data-link="https://hvacstudy.ru/"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Симулятор потока жидкости</h3>
+            <span class="card-badge card-badge--sim">Симуляция</span>
+            <p class="card-description">
+              Интерактивная модель для подбора параметров насоса, трубы и жидкости в замкнутом контуре.
+            </p>
+            <p class="pc-only">
+              <span class="pc-only-icon">PC</span>
+              <span>Работает корректно на компьютере, не адаптировано для мобильных устройств.</span>
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="heating-mark"
+            data-link="https://galfdesign.github.io/markirovka4/"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Маркировка коллекторов</h3>
+            <span class="card-badge card-badge--app">Приложение</span>
+            <p class="card-description">
+              Простое веб‑приложение для подготовки и печати маркировки коллекторов тёплого пола и отопления.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section is-collapsed">
+        <button
+          class="section-toggle"
+          type="button"
+          aria-label="Свернуть раздел «Вентиляция»"
+          aria-expanded="false"
+        >
+          <span class="section-title">Вентиляция</span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="cards-grid">
+          <article
+            class="card"
+            data-card-id="vent-dewpoint"
+            data-link="dewpoint.html"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Расчёт точки росы</h3>
+            <span class="card-badge card-badge--calc">Калькулятор</span>
+            <p class="card-description">
+              Быстрый расчёт температуры точки росы по температуре и относительной влажности воздуха.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="vent-humidity"
+            data-link="humidity-balance.html"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Баланс влажности</h3>
+            <span class="card-badge card-badge--calc">Калькулятор</span>
+            <p class="card-description">
+              Оценка изменения относительной влажности при подмешивании наружного и рециркуляционного воздуха.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="vent-co2"
+            data-link="co2-balance.html"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Баланс CO₂</h3>
+            <span class="card-badge card-badge--calc">Калькулятор</span>
+            <p class="card-description">
+              Расчёт требуемого расхода приточного воздуха для поддержания заданной концентрации CO₂ в помещении.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="vent-outdoor"
+            data-link="https://galfdesign.github.io/vozdux/"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Качество наружного воздуха</h3>
+            <span class="card-badge card-badge--app">Приложение</span>
+            <p class="card-description">
+              Онлайн‑сервис для проверки качества наружного воздуха по данным мониторинга.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-video is-collapsed">
+        <button
+          class="section-toggle"
+          type="button"
+          aria-label="Свернуть раздел «Видео»"
+          aria-expanded="false"
+        >
+          <span class="section-title">Видео</span>
+          <span class="section-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="cards-grid">
+          <article
+            class="card"
+            data-card-id="video-radiators"
+            data-link="https://t.me/galfdesign/1286"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Правила установки радиаторов</h3>
+            <span class="card-badge card-badge--anim">Анимация</span>
+            <p class="card-description">
+              Короткая анимация о влиянии установки радиаторов на падение мощности и равномерность прогрева.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="video-dhw"
+            data-link="https://t.me/galfdesign/1257"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Подключение циркуляции ГВС</h3>
+            <span class="card-badge card-badge--anim">Анимация</span>
+            <p class="card-description">
+              Анимированное пояснение подключения циркуляции ГВС в патрубок ввода холодной воды бойлера.
+            </p>
+          </article>
+
+          <article
+            class="card"
+            data-card-id="video-boilers"
+            data-link="https://youtu.be/CQOonJwFFyU?si=vHRieUplt9Cx-fEc"
+            data-link-target="_blank"
+          >
+            <button class="fav-toggle" type="button" aria-label="Добавить в избранное"></button>
+            <h3 class="card-title">Готовые котельные</h3>
+            <span class="card-badge card-badge--video">Видео</span>
+            <p class="card-description">
+              Обзор производства, монтажа, обслуживания и принципа работы наших котельных для частных домов.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "favoriteCards_v1";
+
+      function loadFavorites() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveFavorites(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {
+          // игнорируем ошибки записи
+        }
+      }
+
+      let favorites = Array.from(new Set(loadFavorites()));
+
+      const sections = document.querySelectorAll(".section");
+
+      sections.forEach((section) => {
+        const grid = section.querySelector(".cards-grid");
+        if (!grid) return;
+
+        const cards = Array.from(grid.children);
+        cards.forEach((card, index) => {
+          if (!card.dataset.initialOrder) {
+            card.dataset.initialOrder = String(index);
+          }
+        });
+      });
+
+      function applyFavorites() {
+        sections.forEach((section) => {
+          const grid = section.querySelector(".cards-grid");
+          if (!grid) return;
+
+          const cards = Array.from(grid.children);
+          cards.sort((a, b) => {
+            const idA = a.dataset.cardId || "";
+            const idB = b.dataset.cardId || "";
+            const ia = favorites.indexOf(idA);
+            const ib = favorites.indexOf(idB);
+            const fa = ia !== -1;
+            const fb = ib !== -1;
+
+            if (fa && !fb) return -1;
+            if (!fa && fb) return 1;
+            if (fa && fb) return ia - ib;
+
+            const orderA = Number(a.dataset.initialOrder || 0);
+            const orderB = Number(b.dataset.initialOrder || 0);
+            return orderA - orderB;
+          });
+
+          cards.forEach((card) => grid.appendChild(card));
+
+          cards.forEach((card) => {
+            const btn = card.querySelector(".fav-toggle");
+            if (!btn) return;
+            const id = card.dataset.cardId || "";
+            if (favorites.includes(id)) {
+              btn.classList.add("is-active");
+            } else {
+              btn.classList.remove("is-active");
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll(".fav-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".card");
+          if (!card) return;
+          const id = card.dataset.cardId;
+          if (!id) return;
+
+          const index = favorites.indexOf(id);
+          if (index === -1) {
+            favorites.unshift(id);
+          } else {
+            favorites.splice(index, 1);
+          }
+
+          favorites = Array.from(new Set(favorites));
+          saveFavorites(favorites);
+          applyFavorites();
+        });
+      });
+
+      applyFavorites();
+
+      // Спойлеры для разделов
+      document.querySelectorAll(".section").forEach((section) => {
+        const toggle = section.querySelector(".section-toggle");
+        if (!toggle) return;
+
+        toggle.addEventListener("click", () => {
+          const isCollapsed = section.classList.toggle("is-collapsed");
+          toggle.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        });
+      });
+
+      // Переход по клику на весь блок карточки
+      document.querySelectorAll(".card").forEach((card) => {
+        const link = card.dataset.link;
+        if (!link) return;
+
+        card.addEventListener("click", (event) => {
+          const target = event.target;
+
+          // Не реагируем на клики по кнопке избранного
+          if (target.closest(".fav-toggle")) return;
+
+          // Оставляем возможность открывать ссылки внутри, если появятся
+          if (target.closest("a")) return;
+
+          // Только основной клик мышью без модификаторов
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          const openInNewTab = card.dataset.linkTarget === "_blank";
+          if (openInNewTab) {
+            window.open(link, "_blank", "noopener");
+          } else {
+            window.location.href = link;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Баланс влажности — Вентиляционные калькуляторы</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .calc-layout {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .calc-card {
+      margin-top: 24px;
+      padding: 22px 20px 20px;
+      transform: none;
+      transition: none;
+    }
+
+    .calc-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-soft);
+      border-color: var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .back-link::before {
+      content: "←";
+      font-size: 0.9rem;
+    }
+
+    .calc-title {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .calc-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .block {
+      padding: 12px 12px 10px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .block-title {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .block-caption {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fields-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .field-label {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .field-help {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-input input {
+      flex: 1;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+    }
+
+    .field-input input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .field-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .mixing-block {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mixing-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .mixing-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mixing-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .vent-block {
+      margin-top: 10px;
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .calc-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .secondary-button {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 140ms ease-out, border-color 140ms ease-out;
+    }
+
+    .secondary-button:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 10px 12px 10px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.9rem;
+      background: #f9fafb;
+      border-radius: 12px;
+    }
+
+    .result-main {
+      font-weight: 500;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .result-secondary {
+      margin-bottom: 4px;
+    }
+
+    .result-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-list {
+      margin: 4px 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .result-list li {
+      margin-bottom: 2px;
+    }
+
+    .error {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #b91c1c;
+    }
+
+    @media (max-width: 640px) {
+      .calc-layout {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app calc-layout">
+    <header class="app-header">
+      <a href="index.html" class="back-link">К калькуляторам</a>
+      <div>
+        <h1 class="app-title">Баланс влажности</h1>
+        <p class="app-subtitle">
+          Оценка влажности воздуха после подмешивания наружного и внутреннего воздуха.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="card calc-card">
+        <div>
+          <h2 class="calc-title">Входные данные</h2>
+          <p class="calc-subtitle">
+            Задайте параметры наружного и внутреннего воздуха. Калькулятор оценивает влажность смеси на подаче.
+          </p>
+        </div>
+
+        <section class="blocks-grid">
+          <div class="block">
+            <h3 class="block-title">Наружный воздух</h3>
+            <p class="block-caption">Условный зимний или межсезонный наружный воздух.</p>
+
+            <div class="fields-grid">
+              <label class="field">
+                <span class="field-label">Температура наружного воздуха</span>
+                <span class="field-help">Обычно от −25 до +15 °C.</span>
+                <div class="field-input">
+                  <input id="tOut" type="number" inputmode="decimal" value="0" />
+                  <span class="field-unit">°C</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Относительная влажность наружного воздуха</span>
+                <span class="field-help">По данным метеостанции или справочникам.</span>
+                <div class="field-input">
+                  <input id="rhOut" type="number" inputmode="decimal" value="80" />
+                  <span class="field-unit">%</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">Воздух в помещении</h3>
+            <p class="block-caption">Текущее состояние воздуха в помещении.</p>
+
+            <div class="fields-grid">
+              <label class="field">
+                <span class="field-label">Температура в помещении</span>
+                <span class="field-help">Расчётная внутренняя температура, например 21 °C.</span>
+                <div class="field-input">
+                  <input id="tIn" type="number" inputmode="decimal" value="21" />
+                  <span class="field-unit">°C</span>
+                </div>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Относительная влажность в помещении</span>
+                <span class="field-help">Текущее значение по гигрометру.</span>
+                <div class="field-input">
+                  <input id="rhIn" type="number" inputmode="decimal" value="45" />
+                  <span class="field-unit">%</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="mixing-block vent-block">
+          <div>
+            <div class="mixing-label">Параметры вентиляции</div>
+            <div class="mixing-note">
+              Для оценки изменения влажности в помещении задайте расход приточного воздуха и объём помещения.
+            </div>
+          </div>
+          <div class="mixing-controls">
+            <div class="field-input">
+              <input id="airflow" type="number" inputmode="decimal" value="100" />
+              <span class="field-unit">м³/ч приточного воздуха</span>
+            </div>
+            <div class="field-input">
+              <input id="roomVolume" type="number" inputmode="decimal" value="150" />
+              <span class="field-unit">м³ объём помещения</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="mixing-block">
+          <div>
+            <div class="mixing-label">Внутренние источники влаги</div>
+            <div class="mixing-note">
+              Для упрощения считаем, что один человек выделяет около 60&nbsp;г/ч влаги.
+            </div>
+          </div>
+          <div class="mixing-controls">
+            <div class="field-input">
+              <input id="occupants" type="number" inputmode="decimal" value="3" />
+              <span class="field-unit">чел.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="calc-actions">
+          <button id="calcBtn" class="card-button" type="button">Рассчитать баланс влажности</button>
+          <button id="resetBtn" class="secondary-button" type="button">Сбросить</button>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="result" class="result" style="display: none;">
+          <div class="result-main" id="resultMain"></div>
+          <div class="result-secondary" id="resultSecondary"></div>
+          <div class="result-note" id="resultNote"></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const tOutInput = document.getElementById("tOut");
+    const rhOutInput = document.getElementById("rhOut");
+    const tInInput = document.getElementById("tIn");
+    const rhInInput = document.getElementById("rhIn");
+    const airflowInput = document.getElementById("airflow");
+    const roomVolumeInput = document.getElementById("roomVolume");
+    const occupantsInput = document.getElementById("occupants");
+
+    const calcBtn = document.getElementById("calcBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const errorEl = document.getElementById("error");
+    const resultEl = document.getElementById("result");
+    const resultMainEl = document.getElementById("resultMain");
+    const resultSecondaryEl = document.getElementById("resultSecondary");
+    const resultNoteEl = document.getElementById("resultNote");
+
+    const PERSON_MOISTURE_GPH = 60; // г/ч на человека
+
+    function parseNumber(input) {
+      return Number(String(input.value).replace(",", "."));
+    }
+
+    function formatNumber(value, digits = 1) {
+      return Number(value.toFixed(digits)).toString().replace(".", ",");
+    }
+
+    function absoluteHumidity(tempC, rh) {
+      const a = 17.62;
+      const b = 243.12;
+      const es = 6.112 * Math.exp((a * tempC) / (b + tempC)); // гПа
+      const e = (rh / 100) * es;
+      return (216.7 * e) / (tempC + 273.15); // г/м³
+    }
+
+    function relativeHumidityFromAbsolute(tempC, abs) {
+      const a = 17.62;
+      const b = 243.12;
+      const es = 6.112 * Math.exp((a * tempC) / (b + tempC)); // гПа
+      const absSat = (216.7 * es) / (tempC + 273.15); // г/м³
+      if (!isFinite(absSat) || absSat <= 0) return NaN;
+      const rh = (abs / absSat) * 100;
+      return Math.max(0, Math.min(100, rh));
+    }
+
+    function handleCalculate() {
+      const tOut = parseNumber(tOutInput);
+      const rhOut = parseNumber(rhOutInput);
+      const tIn = parseNumber(tInInput);
+      const rhIn = parseNumber(rhInInput);
+      const airflow = parseNumber(airflowInput);
+      const roomVolume = parseNumber(roomVolumeInput);
+      const occupants = parseNumber(occupantsInput);
+
+      if (![tOut, rhOut, tIn, rhIn, airflow, roomVolume, occupants].every((v) => isFinite(v))) {
+        errorEl.textContent = "Проверьте, что все поля заполнены числовыми значениями.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (rhOut <= 0 || rhOut > 100 || rhIn <= 0 || rhIn > 100) {
+        errorEl.textContent = "Влажность должна быть в диапазоне от 0 до 100 %.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (airflow <= 0 || roomVolume <= 0) {
+        errorEl.textContent =
+          "Расход воздуха и объём помещения должны быть положительными значениями.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      if (occupants < 0) {
+        errorEl.textContent = "Количество жильцов не может быть отрицательным.";
+        errorEl.style.display = "block";
+        resultEl.style.display = "none";
+        return;
+      }
+
+      errorEl.style.display = "none";
+
+      const absOut = absoluteHumidity(tOut, rhOut);
+      const absIn = absoluteHumidity(tIn, rhIn);
+
+      // считаем, что приточный воздух полностью наружный, подогретый до внутренней температуры
+      const absMix = absOut;
+      const rhMix = relativeHumidityFromAbsolute(tIn, absMix);
+
+      // Оценка изменения влажности за 1 час при идеальном перемешивании с учётом источников влаги
+      const airChangeRate = airflow / roomVolume; // 1/ч
+      const moistureSourceGph = Math.max(0, occupants) * PERSON_MOISTURE_GPH;
+      const sourcePerM3 = moistureSourceGph / roomVolume; // г/(м³·ч)
+
+      // Установившееся значение абсолютной влажности при постоянном источнике влаги
+      const absEq = absMix + sourcePerM3 / airChangeRate;
+      const rhEq = relativeHumidityFromAbsolute(tIn, absEq);
+
+      // Значение через 1 час
+      const absAfter1h = absEq + (absIn - absEq) * Math.exp(-airChangeRate * 1);
+      const rhAfter1h = relativeHumidityFromAbsolute(tIn, absAfter1h);
+      const rhDrop = rhIn - rhAfter1h;
+
+      // Основной результат: как меняется влажность в помещении со временем
+      resultMainEl.innerHTML =
+        `<strong>В помещении</strong>: сейчас ≈ ${formatNumber(
+          rhIn,
+          0
+        )} % относительной влажности.<br>` +
+        `Через 1 час при таком воздухообмене — примерно ${formatNumber(
+          rhAfter1h,
+          0
+        )} %.<br>` +
+        `В установившемся режиме при ${formatNumber(
+          occupants,
+          0
+        )} жильцах влажность будет стремиться к ≈ ${formatNumber(rhEq, 0)} %.`;
+
+      // Баланс влаги: вентиляция против внутренних источников
+      const moistureVentGph = (absIn - absMix) * airflow; // г/ч, положительное — удаление влаги
+      const moistureVentLperDay = (moistureVentGph * 24) / 1000; // л/сутки
+      const moistureSourceLperDay = (moistureSourceGph * 24) / 1000;
+      const netMoistureGph = moistureSourceGph - moistureVentGph;
+      const netMoistureLperDay = (netMoistureGph * 24) / 1000;
+
+      const lines = [];
+      if (moistureVentGph > 0) {
+        lines.push(
+          `Вентиляция удаляет из помещения около ${formatNumber(
+            moistureVentGph,
+            0
+          )} г/ч влаги (≈ ${formatNumber(moistureVentLperDay, 2)} л/сутки).`
+        );
+      } else if (moistureVentGph < 0) {
+        lines.push(
+          `Приточный воздух приносит в помещение влагу порядка ${formatNumber(
+            -moistureVentGph,
+            0
+          )} г/ч (≈ ${formatNumber(-moistureVentLperDay, 2)} л/сутки).`
+        );
+      }
+
+      if (moistureSourceGph > 0) {
+        lines.push(
+          `Жильцы (${formatNumber(
+            occupants,
+            0
+          )} чел.) выделяют около ${formatNumber(
+            moistureSourceGph,
+            0
+          )} г/ч влаги (≈ ${formatNumber(moistureSourceLperDay, 2)} л/сутки).`
+        );
+      }
+
+      if (Math.abs(netMoistureGph) > 1) {
+        if (netMoistureGph < 0) {
+          lines.push(
+            `Суммарно система пересушивает воздух примерно на ${formatNumber(
+              -netMoistureGph,
+              0
+            )} г/ч (≈ ${formatNumber(-netMoistureLperDay, 2)} л/сутки).`
+          );
+        } else {
+          lines.push(
+            `Суммарно влага накапливается примерно на ${formatNumber(
+              netMoistureGph,
+              0
+            )} г/ч (≈ ${formatNumber(netMoistureLperDay, 2)} л/сутки).`
+          );
+        }
+      } else if (!lines.length) {
+        lines.push("Баланс по влаге близок к нулю.");
+      }
+
+      lines.push(
+        `При расходе ${formatNumber(airflow, 0)} м³/ч и объёме ${formatNumber(
+          roomVolume,
+          0
+        )} м³ ожидаемая относительная влажность воздуха в помещении через 1 час составит ≈ ${formatNumber(
+          rhAfter1h,
+          0
+        )} % (изменение примерно ${formatNumber(
+          rhDrop,
+          0
+        )} п.п.), а в долгосрочном режиме будет стремиться к ≈ ${formatNumber(
+          rhEq,
+          0
+        )} %.`
+      );
+
+      resultSecondaryEl.innerHTML =
+        '<ul class="result-list">' + lines.map((l) => `<li>${l}</li>`).join("") + "</ul>";
+
+      let comfortNote = "";
+      if (rhAfter1h < 30) {
+        comfortNote =
+          "Полученный воздух будет заметно суше комфортного диапазона — возможен дискомфорт от пересушенного воздуха.";
+      } else if (rhAfter1h <= 60) {
+        comfortNote = "Влажность смеси находится в комфортном диапазоне порядка 40–60 %.";
+      } else {
+        comfortNote =
+          "Влажность смеси выше комфортного диапазона, возрастает риск конденсата и плесени на ограждающих конструкциях.";
+      }
+
+      resultNoteEl.textContent = comfortNote;
+      resultEl.style.display = "block";
+    }
+
+    function handleReset() {
+      tOutInput.value = 0;
+      rhOutInput.value = 80;
+      tInInput.value = 21;
+      rhInInput.value = 45;
+      airflowInput.value = 100;
+      roomVolumeInput.value = 150;
+      occupantsInput.value = 3;
+      errorEl.style.display = "none";
+      resultEl.style.display = "none";
+    }
+
+    calcBtn.addEventListener("click", handleCalculate);
+    resetBtn.addEventListener("click", handleReset);
+
+    tOutInput.addEventListener("change", handleCalculate);
+    rhOutInput.addEventListener("change", handleCalculate);
+    tInInput.addEventListener("change", handleCalculate);
+    rhInInput.addEventListener("change", handleCalculate);
+    airflowInput.addEventListener("change", handleCalculate);
+    roomVolumeInput.addEventListener("change", handleCalculate);
+    occupantsInput.addEventListener("change", handleCalculate);
+
+    handleCalculate();
+  </script>
+</body>
+</html>
+
+
